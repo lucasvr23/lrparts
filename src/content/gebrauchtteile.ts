@@ -24,7 +24,7 @@ export const motoren: GebrauchtteilSeite = {
   navigation: "Gebrauchte Motoren",
   titel: "Land Rover Motor gebraucht kaufen",
   beschreibung:
-    "Gebrauchte Land Rover Motoren für Defender, Discovery und Range Rover. Aktuelle Anzeigen, Hilfe bei der Motorauswahl und Motorwechsel mit Werkstattpartner.",
+    "Gebrauchte Motoren für Land Rover Defender, Discovery und Range Rover. Aktuelle Angebote auf Kleinanzeigen und Motorwechsel mit Werkstattpartner.",
   ueberschrift: "Gebrauchte Motoren für Land\u00a0Rover",
   einleitung:
     "Sie suchen einen Ersatzmotor für Ihren Defender, Discovery oder Range Rover? Sehen Sie unsere aktuellen Motorangebote auf Kleinanzeigen. Wenn Sie bei der Zuordnung unsicher sind, helfen wir Ihnen mit Fahrgestellnummer und Motorcode weiter.",

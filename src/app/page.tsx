@@ -1,16 +1,42 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Wordmark } from "@/components/Wordmark";
 import { angebotUrl, getriebe, motoren } from "@/content/gebrauchtteile";
+import { oeffentlicheUrl } from "@/content/seo";
 import {
-  basePath,
   bild,
   modelle,
   site,
   teileKategorien,
   werkstattLeistungen,
 } from "@/content/site";
+
+const title = `Land Rover Ersatzteile | ${site.name}`;
+const description =
+  "Neue und gebrauchte Land Rover Ersatzteile aus Horhausen im Westerwald. Aktuelle Angebote auf Kleinanzeigen und Motor- oder Getriebewechsel mit Werkstattpartner.";
+const url = oeffentlicheUrl("/");
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    title,
+    description,
+    url,
+    siteName: site.name,
+    locale: "de_DE",
+    type: "website",
+    images: [{
+      url: oeffentlicheUrl("/images/halle-banner.webp"),
+      width: 1208,
+      height: 682,
+      alt: "Betriebshalle von LR Parts Westerwald mit Land Rover Fahrzeugen",
+    }],
+  },
+};
 
 export default function Startseite() {
   return (
@@ -488,19 +514,9 @@ function Footer() {
             </p>
           </div>
 
-          <nav className="flex flex-col gap-2.5 text-sm text-mist-300">
-            {/* TODO: Impressum und Datenschutzerklärung sind in Deutschland Pflicht
-                und müssen vor dem Livegang als eigene Seiten angelegt werden. */}
-            <a href={`${basePath}/impressum/`} className="hover:text-white">
-              Impressum
-            </a>
-            <a href={`${basePath}/datenschutz/`} className="hover:text-white">
-              Datenschutz
-            </a>
-            <a href={site.emailHref} className="hover:text-white">
-              {site.email}
-            </a>
-          </nav>
+          <a href={site.emailHref} className="text-sm text-mist-300 hover:text-white">
+            {site.email}
+          </a>
         </div>
 
         <p className="mt-10 text-xs leading-relaxed text-mist-300/60">
