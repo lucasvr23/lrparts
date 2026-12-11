@@ -147,9 +147,14 @@ export function GebrauchtteilLanding({
             <p className="mt-3 text-sm">{site.strasse} · {site.plz} {site.ort}</p>
             <a href={site.emailHref} className="mt-1 inline-block text-sm underline underline-offset-4 hover:text-white">{site.email}</a>
           </div>
-          <Link href={verwandteSeite.pfad} className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-gold-300 hover:text-white">
-            {verwandteSeite.navigation} für Land Rover <span aria-hidden="true">→</span>
-          </Link>
+          <div className="flex flex-col items-start">
+            <Link href={verwandteSeite.pfad} className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-gold-300 hover:text-white">
+              {verwandteSeite.navigation} für Land Rover <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/impressum/" className="py-2 text-sm underline underline-offset-4 hover:text-white">
+              Impressum
+            </Link>
+          </div>
         </div>
       </footer>
     </>

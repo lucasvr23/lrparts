@@ -215,8 +215,8 @@ function Teileverkauf() {
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2">
         <Bild
-          src={bild("lager-motoren-getriebe.webp")}
-          alt="Lagerhalle mit Land Rover Motoren und Getrieben auf Paletten"
+          src={bild("teilelager-regale-stapler.webp")}
+          alt="Land Rover Motoren und Getriebe in Hochregalen neben einem Gabelstapler"
         />
         <Bild
           src={bild("injektoren.webp")}
@@ -316,8 +316,8 @@ function Ankauf() {
       <div className="grid items-center gap-12 lg:grid-cols-2">
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:order-2">
           <Image
-            src={bild("discovery-lagerplatz.webp")}
-            alt="Angekaufte Land Rover Discovery auf dem Lagerplatz"
+            src={bild("land-rover-fahrzeughof.webp")}
+            alt="Land Rover Discovery und Range Rover auf dem Fahrzeughof"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
@@ -398,8 +398,8 @@ function UeberUns() {
             alt="Betriebsgelände im Industriepark Horhausen"
           />
           <Bild
-            src={bild("versand-paletten.webp")}
-            alt="Versandfertig verpackte Teile auf Paletten"
+            src={bild("versand-paletten-industriepark.webp")}
+            alt="Versandfertig verpackte Teile auf Paletten vor der Halle am Industriepark 40"
           />
         </div>
       </div>
@@ -490,8 +490,8 @@ function Kontakt() {
 
         <div className="relative min-h-[22rem] overflow-hidden rounded-2xl">
           <Image
-            src={bild("defender-pickup-forst.webp")}
-            alt="Land Rover Defender Pick-up mit Holzanhänger im Westerwald"
+            src={bild("defender-vor-betriebshalle.webp")}
+            alt="Land Rover Defender vor der Betriebshalle von LR Parts Westerwald"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
@@ -516,9 +516,17 @@ function Footer() {
             </p>
           </div>
 
-          <a href={site.emailHref} className="text-sm text-mist-300 hover:text-white">
-            {site.email}
-          </a>
+          <nav aria-label="Rechtliches und Kontakt" className="flex flex-col gap-2.5 text-sm text-mist-300">
+            <Link href="/impressum/" className="hover:text-white">
+              Impressum
+            </Link>
+            <Link href="/agb/" className="hover:text-white">
+              AGB
+            </Link>
+            <a href={site.emailHref} className="hover:text-white">
+              {site.email}
+            </a>
+          </nav>
         </div>
 
         <p className="mt-10 text-xs leading-relaxed text-mist-300/60">
