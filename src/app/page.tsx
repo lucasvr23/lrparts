@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { Wordmark } from "@/components/Wordmark";
 import { angebotUrl, getriebe, motoren } from "@/content/gebrauchtteile";
 import { oeffentlicheUrl } from "@/content/seo";
@@ -432,7 +433,7 @@ function Kontakt() {
           <dl className="mt-9 space-y-6">
             <div>
               <dt className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">
-                Telefon &amp; WhatsApp
+                Telefon
               </dt>
               <dd className="mt-1.5">
                 <a
@@ -442,6 +443,7 @@ function Kontakt() {
                   {site.telefon}
                 </a>
               </dd>
+              <dd className="mt-3"><WhatsAppLink /></dd>
             </div>
             <div>
               <dt className="text-xs font-bold uppercase tracking-[0.16em] text-gold-400">

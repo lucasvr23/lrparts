@@ -3,6 +3,7 @@ import Link from "next/link";
 import { angebotUrl, type GebrauchtteilSeite } from "@/content/gebrauchtteile";
 import { basePath, bild, site } from "@/content/site";
 import { Header } from "./Header";
+import { WhatsAppLink } from "./WhatsAppLink";
 import { Wordmark } from "./Wordmark";
 
 const seitenbreite = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -135,6 +136,7 @@ export function GebrauchtteilLanding({
               <p className="mt-2 text-pine-800">
                 Rufen Sie uns an unter <a className={linkStil} href={site.telefonHref}>{site.telefon}</a>.
               </p>
+              <div className="mt-3"><WhatsAppLink /></div>
             </div>
             <AnzeigenLink text={seite.anzeigenLink} />
           </div>

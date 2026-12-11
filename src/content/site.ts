@@ -1,3 +1,5 @@
+const telefonInternational = "+4917643436582";
+
 /**
  * Zentrale Stelle für alle Betriebsdaten.
  * Hier ändern – nicht in den Komponenten.
@@ -11,7 +13,8 @@ export const site = {
   ort: "Horhausen",
   land: "Deutschland",
   telefon: "+49 176 4343 6582",
-  telefonHref: "tel:+4917643436582",
+  telefonHref: `tel:${telefonInternational}`,
+  whatsappHref: `https://wa.me/${telefonInternational.slice(1)}`,
   email: "lrpartsww@gmail.com",
   emailHref: "mailto:lrpartsww@gmail.com",
 } as const;
