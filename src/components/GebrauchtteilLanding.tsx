@@ -160,6 +160,8 @@ function AnzeigenLink({ text }: { text: string }) {
   return (
     <a
       href={angebotUrl}
+      target="_blank"
+      rel="noopener noreferrer"
       className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-gold-400 px-5 py-3 text-sm font-bold text-forest-950 hover:bg-gold-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine-400 sm:px-6"
     >
       {text} <span aria-hidden="true" className="text-lg leading-none">↗</span>

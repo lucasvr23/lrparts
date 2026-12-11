@@ -135,6 +135,8 @@ function Hero() {
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href={angebotUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-forest-950 transition-colors hover:bg-gold-400"
             >
               Aktuelle Angebote auf Kleinanzeigen <span aria-hidden="true">↗</span>
