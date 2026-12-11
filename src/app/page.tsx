@@ -1,6 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Wordmark } from "@/components/Wordmark";
+import { angebotUrl, getriebe, motoren } from "@/content/gebrauchtteile";
 import {
   basePath,
   bild,
@@ -100,22 +102,22 @@ function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist-200">
             Großes Teilelager für Defender, Discovery, Range Rover und
-            Freelander. Dazu eigene Werkstatt und Ankauf von Fahrzeugen –
-            alles an einem Standort im Westerwald.
+            Freelander. Den Aus- und Einbau von Motoren und Getrieben
+            organisieren wir mit unserem Werkstattpartner.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             <a
-              href="#kontakt"
+              href={angebotUrl}
               className="rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-forest-950 transition-colors hover:bg-gold-400"
             >
-              Teil anfragen
+              Aktuelle Angebote auf Kleinanzeigen <span aria-hidden="true">↗</span>
             </a>
             <a
-              href={site.telefonHref}
+              href="#kontakt"
               className="rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
-              {site.telefon}
+              Teil anfragen
             </a>
           </div>
         </div>
@@ -156,7 +158,20 @@ function Teileverkauf() {
         Fahrgestellnummer.
       </p>
 
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-6 grid max-w-2xl gap-3 sm:grid-cols-2">
+        {[motoren, getriebe].map(({ pfad, navigation }) => (
+          <li key={pfad}>
+            <Link
+              href={pfad}
+              className="flex min-h-12 items-center justify-between gap-3 rounded-xl border border-pine-200 bg-pine-50 px-4 py-3 text-sm font-bold text-pine-900 transition-colors hover:border-pine-500 hover:bg-pine-100"
+            >
+              {navigation} für Land Rover <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {teileKategorien.map((k) => (
           <div
             key={k.titel}
@@ -207,14 +222,14 @@ function Werkstatt() {
         <div>
           <Ueberschrift
             kicker="Werkstatt"
-            titel="Motor oder Getriebe – wir bauen es ein"
+            titel="Motor- und Getriebewechsel mit Werkstattpartner"
             invers
           />
           <p className="mt-5 text-base leading-relaxed text-mist-200">
-            Unsere Werkstatt hat einen klaren Schwerpunkt: den Wechsel der
-            großen Baugruppen, die bei uns ohnehin im Lager liegen. Sie
-            bekommen Teil und Einbau aus einer Hand und müssen das Fahrzeug
-            nicht noch zu einer zweiten Adresse bringen.
+            Wenn Sie bei uns einen Motor oder ein Getriebe kaufen, vermitteln
+            wir den Aus- und Einbau über unseren Werkstattpartner. Den Umfang
+            und den Termin besprechen wir mit Ihnen anhand Ihres Fahrzeugs
+            und des gewählten Teils.
           </p>
 
           <ul className="mt-8 space-y-3">
@@ -230,14 +245,14 @@ function Werkstatt() {
             href="#kontakt"
             className="mt-9 inline-flex rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold text-forest-950 transition-colors hover:bg-gold-400"
           >
-            Termin vereinbaren
+            Aus- und Einbau anfragen
           </a>
         </div>
 
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
           <Image
-            src={bild("defender-flotte.webp")}
-            alt="Mehrere Land Rover Defender auf dem Hof der Werkstatt"
+            src={bild("range-rover-hebebuehne.webp")}
+            alt="Range Rover auf einer Hebebühne in der Werkstatt"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
@@ -332,9 +347,10 @@ function UeberUns() {
         <div className="space-y-4 text-base leading-relaxed text-pine-700">
           <p>
             LR Parts Westerwald sitzt im Industriepark in Horhausen, mitten im
-            Westerwald. Aus der eigenen Begeisterung für die Marke ist ein
-            Betrieb geworden, der heute Teilelager, Werkstatt und Fahrzeugankauf
-            unter einem Dach vereint.
+            Westerwald. Aus unserer Begeisterung für Land Rover ist ein
+            Betrieb für Ersatzteile und Fahrzeugankauf entstanden. Für
+            den Motor- und Getriebewechsel arbeiten wir mit einem
+            Werkstattpartner zusammen.
           </p>
           <p>
             Wir kennen die typischen Schwachstellen der Baureihen aus der
@@ -466,7 +482,7 @@ function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-start justify-between gap-8 border-t border-white/10 pt-10">
           <div>
-            <Wordmark invers />
+            <Wordmark gross />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-mist-300">
               {site.tagline} · {site.strasse} · {site.plz} {site.ort}
             </p>

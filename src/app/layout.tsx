@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: `${site.name} – ${site.tagline}`,
   description:
     "Neue und gebrauchte Land Rover Ersatzteile für Defender, Discovery, Range Rover und Freelander. " +
-    "Eigene Werkstatt und Fahrzeugankauf in Horhausen im Westerwald. Versand innerhalb Deutschlands und Europas.",
+    "Teileverkauf und Fahrzeugankauf in Horhausen. Motor- und Getriebewechsel mit Werkstattpartner.",
   keywords: [
     "Land Rover Ersatzteile",
     "Defender Teile",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.name} – ${site.tagline}`,
     description:
-      "Neue und gebrauchte Land Rover Ersatzteile, eigene Werkstatt und Fahrzeugankauf im Westerwald.",
+      "Neue und gebrauchte Land Rover Ersatzteile aus dem Westerwald. Aus- und Einbau von Motoren und Getrieben mit Werkstattpartner.",
     locale: "de_DE",
     type: "website",
   },

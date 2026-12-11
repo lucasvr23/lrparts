@@ -21,7 +21,7 @@ npm run build        # statische export naar ./out
 | `src/app/page.tsx` | de hele homepage (alle secties in één bestand) |
 | `src/content/site.ts` | **bedrijfsgegevens, navigatie, onderdeelcategorieën** — hier aanpassen |
 | `src/components/Header.tsx` | sticky nav + mobiel menu |
-| `src/components/Wordmark.tsx` | het LR PARTS / WESTERWALD logo als tekst |
+| `src/components/Wordmark.tsx` | het LR Parts Westerwald-logo in header en footer |
 | `src/app/globals.css` | kleurtokens, overgenomen uit de bannerafbeelding |
 | `public/images/` | de 11 foto's, met sprekende namen |
 
@@ -52,8 +52,9 @@ zet de workflow `NEXT_PUBLIC_BASE_PATH=/lrparts`.
 > `bild("bestand.webp")` uit `src/content/site.ts` — anders werken de foto's
 > lokaal wel en op Pages niet.
 
-Bij een eigen domein: `CNAME` in `public/` zetten en `NEXT_PUBLIC_BASE_PATH`
-in de workflow leegmaken.
+Bij een eigen domein: `CNAME` in `public/` zetten, `NEXT_PUBLIC_BASE_PATH`
+in de workflow leegmaken en `NEXT_PUBLIC_SITE_ORIGIN` op de publieke origin
+zetten voor de canonieke URL’s en sitemap.
 
 ## Klantpreview (noindex)
 

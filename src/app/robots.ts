@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { oeffentlicheUrl } from "@/content/seo";
 import { noindex } from "@/content/site";
 
 /**
@@ -16,5 +17,8 @@ export default function robots(): MetadataRoute.Robots {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
 
-  return { rules: { userAgent: "*", allow: "/" } };
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: oeffentlicheUrl("/sitemap.xml"),
+  };
 }

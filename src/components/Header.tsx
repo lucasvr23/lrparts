@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { navigation, site } from "@/content/site";
+import { basePath, navigation, site } from "@/content/site";
 import { Wordmark } from "./Wordmark";
 
 export function Header() {
@@ -10,7 +10,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-mist-200/80 bg-mist-50/90 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <a href="#" aria-label={site.name} className="shrink-0">
+        <a href={`${basePath}/`} aria-label={site.name} className="shrink-0">
           <Wordmark />
         </a>
 
@@ -19,7 +19,7 @@ export function Header() {
           {navigation.map((eintrag) => (
             <a
               key={eintrag.href}
-              href={eintrag.href}
+              href={`${basePath}/${eintrag.href}`}
               className="text-sm font-medium text-pine-800 transition-colors hover:text-pine-500"
             >
               {eintrag.label}
@@ -38,7 +38,7 @@ export function Header() {
           type="button"
           onClick={() => setOffen((v) => !v)}
           aria-expanded={offen}
-          aria-label="Menü öffnen"
+          aria-label={offen ? "Menü schließen" : "Menü öffnen"}
           className="flex h-11 w-11 items-center justify-center rounded-lg border border-mist-200 text-pine-800 md:hidden"
         >
           <svg
@@ -72,7 +72,7 @@ export function Header() {
           {navigation.map((eintrag) => (
             <a
               key={eintrag.href}
-              href={eintrag.href}
+              href={`${basePath}/${eintrag.href}`}
               onClick={() => setOffen(false)}
               className="block border-b border-mist-200/70 py-3.5 text-base font-medium text-pine-800 last:border-0"
             >

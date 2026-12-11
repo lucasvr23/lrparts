@@ -1,20 +1,17 @@
-/**
- * Der Schriftzug als Text nachgebaut – skaliert scharf auf allen Displays
- * und lädt schneller als eine Bilddatei.
- */
-export function Wordmark({ invers = false }: { invers?: boolean }) {
+import Image from "next/image";
+import { bild, site } from "@/content/site";
+
+export function Wordmark({ gross = false }: { gross?: boolean }) {
+  const groesse = gross ? 112 : 68;
+
   return (
-    <span className="flex flex-col leading-none tracking-tight">
-      <span
-        className={`text-xl font-extrabold sm:text-2xl ${
-          invers ? "text-white" : "text-pine-500"
-        }`}
-      >
-        LR PARTS
-      </span>
-      <span className="text-[0.7rem] font-bold tracking-[0.22em] text-gold-500 sm:text-xs">
-        WESTERWALD
-      </span>
-    </span>
+    <Image
+      src={bild("lr-parts-westerwald-logo-transparant.webp")}
+      alt={site.name}
+      width={groesse}
+      height={groesse}
+      loading={gross ? "lazy" : "eager"}
+      className={gross ? "drop-shadow-[0_0_1px_var(--color-gold-300)]" : undefined}
+    />
   );
 }
